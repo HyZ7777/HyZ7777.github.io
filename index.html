@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hongyi Zhao - Student Portfolio</title>
+  <meta name="description" content="Personal portfolio of Hongyi Zhao, student of Artificial Intelligence and Advanced Technology at XJTLU." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>N</text></svg>" />
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="brand" href="#top">Hongyi&nbsp;Zhao</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch colour theme">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <p class="eyebrow">BSc Artificial Intelligence &amp; Advanced Technology</p>
+        <h1>Hi, I'm <span class="accent">Hongyi Zhao</span>.</h1>
+        <p class="lead">
+          A third-year student at Xi'an Jiaotong-Liverpool University working on
+          distributed systems, machine learning and the networks that carry them.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects">See my work</a>
+          <a class="btn ghost" href="https://github.com/HyZ7777" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <ul class="hero-meta">
+          <li><strong>Student ID</strong> 2363883</li>
+          <li><strong>Based in</strong> Suzhou, China</li>
+          <li><strong>Focus</strong> Distributed computing</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb"></div>
+        <div class="grid"></div>
+        <pre class="code-card"><code>def replicate(node, peers):
+    for peer in peers:
+        peer.send(node.state)
+    return len(peers)</code></pre>
+      </div>
+    </section>
+
+    <section id="about" class="section reveal">
+      <h2><span class="num">01</span> About</h2>
+      <div class="about-grid">
+        <p>
+          I am studying networking and distributed computing, and I like problems
+          where the interesting part is not the algorithm but everything around it:
+          the protocols, the failure modes and the measurements. Recently I built a
+          TCP and UDP video streaming stack in Python and compared their behaviour
+          with packet captures, and I am currently learning how MapReduce jobs are
+          scheduled on a real cluster.
+        </p>
+        <p>
+          Outside coursework I write small tools, read about transport protocols and
+          keep notes on whatever breaks in my own lab setup - usually the network.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="section reveal">
+      <h2><span class="num">02</span> Skills</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Networking</h3>
+          <p>TCP/IP, UDP, sockets, DNS, HTTP/HTTPS, Wireshark, latency and throughput measurement.</p>
+          <ul class="tags"><li>Python sockets</li><li>Wireshark</li><li>ping / traceroute</li></ul>
+        </article>
+        <article class="card">
+          <h3>Distributed systems</h3>
+          <p>MapReduce, HDFS, Hadoop, Apache Spark, partitioning, shuffles and cluster configuration.</p>
+          <ul class="tags"><li>Hadoop</li><li>Spark</li><li>PySpark</li></ul>
+        </article>
+        <article class="card">
+          <h3>Machine learning</h3>
+          <p>Supervised and unsupervised learning, model evaluation, neural networks with PyTorch and MLlib.</p>
+          <ul class="tags"><li>scikit-learn</li><li>PyTorch</li><li>pandas</li></ul>
+        </article>
+        <article class="card">
+          <h3>Engineering</h3>
+          <p>Python, Java, SQL, Git, Linux, testing and reproducible experiments.</p>
+          <ul class="tags"><li>Git</li><li>SQL</li><li>Linux</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section reveal">
+      <h2><span class="num">03</span> Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="project-head">
+            <h3>Video streaming over TCP and UDP</h3>
+            <span class="badge">Coursework</span>
+          </div>
+          <p>
+            A Python socket application that streams an MP4 file as JPEG frames. Both
+            transports use the same 28-byte header, so the difference measured is the
+            transport and nothing else. Under a deliberately slow receiver, UDP went
+            from zero loss to 85% loss with no intermediate state, while TCP slowed the
+            sender down through the receive window.
+          </p>
+          <ul class="tags"><li>Python</li><li>Sockets</li><li>Wireshark</li><li>Matplotlib</li></ul>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>MapReduce in pure Python</h3>
+            <span class="badge">Coursework</span>
+          </div>
+          <p>
+            A word-count job written from scratch: splits, map, an optional combiner, a
+            CRC-32 partitioner, shuffle and reduce. The combiner cuts the shuffle from
+            600 003 to 19 852 pairs on a 4 MB corpus, which is exactly why Hadoop runs
+            one. Verified against a single-process baseline and 19 automated checks.
+          </p>
+          <ul class="tags"><li>Python</li><li>MapReduce</li><li>Testing</li></ul>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>Amazon reviews on a Hadoop cluster</h3>
+            <span class="badge">Team project</span>
+          </div>
+          <p>
+            Four physical machines, HDFS and Spark, processing 4.6 million JSONL reviews.
+            The same analysis was run on four virtual nodes and on four physical nodes to
+            compare scalability, and the speedup was limited by shuffle and network cost.
+          </p>
+          <ul class="tags"><li>HDFS</li><li>PySpark</li><li>Cluster</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="section reveal">
+      <h2><span class="num">04</span> Education</h2>
+      <ol class="timeline">
+        <li>
+          <span class="when">2023 - present</span>
+          <h3>Xi'an Jiaotong-Liverpool University</h3>
+          <p>BSc Artificial Intelligence and Advanced Technology, Academy of AIAT, Taicang.</p>
+        </li>
+        <li>
+          <span class="when">2026</span>
+          <h3>Relevant modules</h3>
+          <p>Networking and Distributed Computing, Machine Learning, Database Design, Software Engineering.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="contact" class="section reveal">
+      <h2><span class="num">05</span> Contact</h2>
+      <p class="lead">The fastest way to reach me is email.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="mailto:Hongyi.Zhao23@student.xjtlu.edu.cn">Send an email</a>
+        <a class="btn ghost" href="https://github.com/HyZ7777" target="_blank" rel="noopener">GitHub profile</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by hand with HTML, CSS and a little JavaScript. Hosted on GitHub Pages.</p>
+    <p class="muted">© <span id="year">2026</span> Hongyi Zhao</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
